@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أصايل</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الصفحة الأساسية */
+        body {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* تنسيق الأقسام كصفحات مستقلة */
+        .page-section {
+            display: none; 
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #ffffff;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        #main-view { display: flex; z-index: 1; }
+        .content-wrapper { text-align: center; }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #2c3e50;
+            margin: 0;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideUpFade 1.2s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            margin-top: 15px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.8s forwards;
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #2c3e50;
+            text-decoration: none;
+            border-radius: 30px;
+            opacity: 0;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            animation: slideUpFadeBtn 1.2s ease-out 1.2s forwards;
+            cursor: pointer;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .start-btn:hover { background-color: #1a252f; transform: scale(1.05); }
+        .start-btn:disabled { background-color: #95a5a6; cursor: not-allowed; transform: scale(1); }
+
+        @keyframes slideUpFadeBtn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-link {
+            display: block; margin-top: 15px; font-size: 1rem; color: #3498db; text-decoration: none; font-weight: 700; opacity: 0; animation: fadeIn 1.2s ease-out 1.4s forwards; cursor: pointer;
+        }
+        .login-link:hover { text-decoration: underline; color: #2980b9; }
+
+        .stats-container {
+            display: flex; justify-content: center; gap: 20px; margin-top: 25px; opacity: 0; animation: fadeInStats 1.2s ease-out 1.6s forwards;
+        }
+        .stat-box {
+            text-align: center; background-color: #f8f9fa; padding: 10px 15px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-width: 120px;
+        }
+        .stat-title { font-size: 0.85rem; color: #7f8c8d; margin: 0 0 5px 0; font-weight: 700; }
+        .stat-number { font-size: 1.5rem; font-weight: 900; color: #3498db; margin: 0; }
+
+        @keyframes fadeInStats {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-anim .main-title { animation: none !important; opacity: 1 !important; transform: translateY(0) !important; }
+        .no-anim .subtitle, .no-anim .start-btn, .no-anim .login-link, .no-anim .stats-container { animation: none !important; opacity: 1 !important; }
+
+        .form-container {
+            width: 100%; max-width: 400px; padding: 30px; text-align: right; box-sizing: border-box; animation: fadeIn 0.5s ease-out forwards;
+        }
+        .form-container h2 { color: #2c3e50; margin-top: 0; margin-bottom: 20px; text-align: center; }
+        .form-container input, .form-container select {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #bdc3c7; border-radius: 8px; box-sizing: border-box; font-family: 'Tajawal', sans-serif; font-size: 1rem;
+        }
+        .form-container input:focus, .form-container select:focus { outline: none; border-color: #3498db; }
+
+        .password-wrapper { position: relative; width: 100%; box-sizing: border-box; }
+        .password-wrapper input { padding-left: 45px; width: 100%; box-sizing: border-box; }
+
+        .eye-icon {
+            position: absolute; left: 12px; top: 24px; transform: translateY(-50%); width: 20px; height: 20px; cursor: pointer; color: #7f8c8d; transition: color 0.3s ease;
+        }
+        .eye-icon:hover { color: #2c3e50; }
+
+        .form-container .start-btn { width: 100%; margin-top: 10px; opacity: 1; animation: none; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: #e74c3c; text-decoration: underline; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background-color: #ffffff; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.2); max-width: 400px; width: 90%; box-sizing: border-box; animation: slideUpFade 0.5s ease-out forwards;
+        }
+        .modal-content h2 { color: #27ae60; margin-top: 0; font-size: 1.8rem; }
+        .modal-content p { color: #34495e; font-size: 1.2rem; margin: 15px 0; }
+        .account-badge {
+            display: inline-block; background-color: #f1c40f; color: #2c3e50; font-size: 2rem; font-weight: 900; padding: 10px 20px; border-radius: 10px; letter-spacing: 5px; margin: 20px 0;
+        }
+
+        #login-view .form-container { animation: none !important; opacity: 1 !important; display: flex; flex-direction: column; align-items: center; }
+        #login-view h2 { margin-bottom: 25px; color: #2c3e50; }
+        #login-view .login-info-box {
+            width: 100%; box-sizing: border-box; background-color: #f0f4f8; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid #dce1e6; 
+        }
+        #login-view .login-info-box p { margin: 0 0 8px 0; font-size: 0.95rem; color: #34495e; font-weight: 700; }
+        #login-view .login-info-box span { font-weight: 900; font-size: 1.3rem; color: #2980b9; letter-spacing: 2px; }
+        #login-view .password-wrapper { margin-bottom: 10px; }
+
+        /* تأثير نقاط التحميل */
+        .loading-dots { font-size: 1.5rem; letter-spacing: 2px; line-height: 0; display: inline-block; animation: blink 1.4s infinite both; }
+        @keyframes blink { 0% { opacity: 0.2; } 20% { opacity: 1; } 100% { opacity: 0.2; } }
+
+        /* --- تعديلات صفحة لوحة التحكم الجديدة --- */
+        #dashboard-view {
+            justify-content: flex-start; /* يبدأ المحتوى من الأعلى */
+            padding-top: 30px; 
+            background-color: #fcfcfc;
+        }
+
+        .dashboard-container {
+            width: 100%; 
+            max-width: 400px; 
+            padding: 20px; 
+            padding-bottom: 90px; /* ترك مساحة كافية بالأسفل لشريط التمرير */
+            box-sizing: border-box; 
+            animation: fadeIn 0.5s ease-out; 
+            text-align: right; /* محاذاة كل شيء لليمين افتراضياً */
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .dash-welcome { 
+            color: #2c3e50; 
+            margin-top: 0; 
+            margin-bottom: 20px;
+            font-size: 1.5rem; 
+            text-align: right; /* أقصى اليمين */
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #2c3e50, #3498db); 
+            color: #ffffff; 
+            padding: 25px 20px; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+            text-align: center; /* إبقاء النص داخل مربع الرصيد في المنتصف */
+        }
+        .balance-card p { margin: 0; font-size: 1rem; opacity: 0.9; }
+        .balance-card h1 { margin: 10px 0 0 0; font-size: 2.8rem; font-weight: 900; }
+        .balance-card small { font-size: 1rem; font-weight: 400; opacity: 0.8; }
+
+        /* شريط التمرير السفلي (Bottom Navigation) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #ffffff;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #7f8c8d;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .nav-item:hover { color: #3498db; }
+        .nav-item svg { width: 24px; height: 24px; margin-bottom: 5px; }
+
+        /* سجل المعاملات */
+        .transactions-section {
+            display: none; margin-top: 25px; text-align: right; background: #ffffff; padding: 15px; border-radius: 12px; border: 1px solid #ecf0f1; box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .transactions-section h3 { margin-top: 0; color: #2c3e50; font-size: 1.1rem; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        .tx-item {
+            background: #fdfdfd; border: 1px solid #ecf0f1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-right: 4px solid #3498db; display: flex; justify-content: space-between; align-items: center;
+        }
+        .tx-details { font-size: 0.9rem; color: #34495e; }
+        .tx-date { font-size: 0.75rem; color: #95a5a6; display: block; margin-top: 4px; }
+        .tx-amount { font-weight: 900; color: #27ae60; direction: ltr; }
+    </style>
+</head>
+<body>
+
+    <div class="page-section" id="main-view">
+        <div class="content-wrapper">
+            <h1 class="main-title">أصايل</h1>
+            <p class="subtitle">نصنع الإبداع والتميز</p>
+            <button class="start-btn" id="start-btn">ابدأ الآن</button>
+            <a class="login-link" id="go-login-link">تسجيل الدخول</a>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h3 class="stat-title">عدد المستخدمين</h3>
+                    <p class="stat-number" id="users-count">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="stat-title">المشتركين في الاستثمار</h3>
+                    <p class="stat-number" id="investors-count">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="reg-view">
+        <div class="form-container">
+            <h2>إنشاء حساب جديد</h2>
+            <input type="text" id="reg-name" placeholder="الاسم الكامل" required>
+            <input type="email" id="reg-email" placeholder="البريد الإلكتروني" required>
+            
+            <select id="reg-state" required>
+                <option value="">اختر الولاية...</option>
+                <option value="الخرطوم">الخرطوم</option>
+                <option value="الجزيرة">الجزيرة</option>
+                <option value="البحر الأحمر">البحر الأحمر</option>
+                <option value="كسلا">كسلا</option>
+                <option value="القضارف">القضارف</option>
+                <option value="نهر النيل">نهر النيل</option>
+                <option value="الشمالية">الشمالية</option>
+                <option value="النيل الأبيض">النيل الأبيض</option>
+                <option value="النيل الأزرق">النيل الأزرق</option>
+                <option value="سنار">سنار</option>
+                <option value="شمال كردفان">شمال كردفان</option>
+                <option value="جنوب كردفان">جنوب كردفان</option>
+                <option value="غرب كردفان">غرب كردفان</option>
+                <option value="شمال دارفور">شمال دارفور</option>
+                <option value="جنوب دارفور">جنوب دارفور</option>
+                <option value="شرق دارفور">شرق دارفور</option>
+                <option value="غرب دارفور">غرب دارفور</option>
+                <option value="وسط دارفور">وسط دارفور</option>
+            </select>
+            
+            <div class="password-wrapper">
+                <input type="password" id="reg-pass" placeholder="كلمة المرور" required>
+                <svg class="eye-icon" onclick="togglePassword('reg-pass', this)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+
+            <button id="submit-reg" class="start-btn">إنشاء الحساب</button>
+            <a href="#" class="back-link" onclick="showPage('main-view')">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <div class="page-section" id="login-view">
+        <div class="form-container">
+            <h2>تسجيل الدخول</h2>
+            
+            <div class="login-info-box">
+                <p>رقم حسابك:</p>
+                <span id="display-acc-number">------</span>
+            </div>
+
+            <div class="password-wrapper">
+                <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" required>
+                <svg class="eye-icon" onclick="togglePassword('login-pass', this)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+
+            <button id="submit-login" class="start-btn">دخول</button>
+            <a href="#" class="back-link" onclick="showPage('main-view')">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <div class="page-section" id="dashboard-view">
+        <div class="dashboard-container">
+            <h2 class="dash-welcome" id="user-welcome-name">مرحباً</h2>
+            
+            <div class="balance-card">
+                <p>الرصيد الحالي</p>
+                <h1 id="user-balance">0 <small>SDG</small></h1>
+            </div>
+
+            <div id="transactions-list" class="transactions-section">
+                <h3>سجل المعاملات</h3>
+                <div id="tx-container">
+                    </div>
+            </div>
+
+            <a href="#" class="back-link" style="margin-top:25px;" onclick="showPage('main-view')">تسجيل الخروج</a>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="alert('قسم المحفظة قيد التطوير')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                    <path d="M18 12h-4v4h4v-4z"></path>
+                </svg>
+                <span>محفظتي</span>
+            </div>
+            <div class="nav-item" onclick="alert('قسم العروض قيد التطوير')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span>العروض</span>
+            </div>
+            <div class="nav-item" onclick="toggleTransactions()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>معاملاتي</span>
+            </div>
+            <div class="nav-item" onclick="alert('قسم الإعدادات قيد التطوير')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>الإعدادات</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <h2>مرحباً بك في اسرة اصايل للاستثمار</h2>
+            <p>تم إنشاء حسابك بنجاح، يرجى الاحتفاظ برقم الحساب التالي لدخول المنصة:</p>
+            <div class="account-badge" id="new-account-number">------</div>
+            <button class="start-btn" onclick="goToLoginFromSuccess()">المتابعة لتسجيل الدخول</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.style.display = 'none';
+            });
+            const targetPage = document.getElementById(pageId);
+            targetPage.style.display = 'flex';
+
+            if(pageId === 'main-view') {
+                targetPage.classList.add('no-anim');
+            }
+        }
+
+        function togglePassword(inputId, iconElement) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                iconElement.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            } else {
+                input.type = "password";
+                iconElement.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            }
+        }
+
+        function goToLoginFromSuccess() {
+            document.getElementById("success-modal").style.display = "none";
+            const accData = JSON.parse(localStorage.getItem("asayel_user_account"));
+            document.getElementById("display-acc-number").textContent = accData.accountNumber;
+            document.getElementById("login-pass").value = ""; 
+            showPage('login-view');
+        }
+
+        function toggleTransactions() {
+            const txSection = document.getElementById("transactions-list");
+            if (txSection.style.display === "block") {
+                txSection.style.display = "none";
+            } else {
+                txSection.style.display = "block";
+            }
+        }
+
+        function loadDashboard(accData) {
+            document.getElementById("user-welcome-name").textContent = "مرحباً بك، " + accData.name;
+            document.getElementById("user-balance").innerHTML = accData.balance + " <small>SDG</small>";
+            
+            const txContainer = document.getElementById("tx-container");
+            txContainer.innerHTML = ""; 
+
+            if (accData.transactions && accData.transactions.length > 0) {
+                [...accData.transactions].reverse().forEach(tx => {
+                    txContainer.innerHTML += `
+                        <div class="tx-item">
+                            <div class="tx-details">
+                                ${tx.desc}
+                                <span class="tx-date">${tx.date}</span>
+                            </div>
+                            <div class="tx-amount">${tx.amount} SDG</div>
+                        </div>
+                    `;
+                });
+            } else {
+                txContainer.innerHTML = "<p style='color:#7f8c8d; font-size:0.9rem;'>لا توجد معاملات سابقة.</p>";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const usersElement = document.getElementById("users-count");
+            const investorsElement = document.getElementById("investors-count");
+
+            let usersCount = parseInt(localStorage.getItem("asayel_users")) || 0;
+            let investorsCount = parseInt(localStorage.getItem("asayel_investors")) || 0;
+
+            usersElement.textContent = usersCount;
+            investorsElement.textContent = investorsCount;
+
+            setInterval(() => {
+                const usersIncrement = Math.floor(Math.random() * 5) + 1;
+                usersCount += usersIncrement;
+                const investorsIncrement = Math.floor(Math.random() * 3); 
+                investorsCount += investorsIncrement;
+                if (investorsCount >= usersCount) { investorsCount = Math.floor(usersCount * 0.8); }
+
+                usersElement.textContent = usersCount;
+                investorsElement.textContent = investorsCount;
+
+                localStorage.setItem("asayel_users", usersCount);
+                localStorage.setItem("asayel_investors", investorsCount);
+            }, 8000); 
+
+            const startBtn = document.getElementById("start-btn");
+            const goLoginLink = document.getElementById("go-login-link");
+            const submitReg = document.getElementById("submit-reg");
+            const submitLogin = document.getElementById("submit-login");
+
+            startBtn.addEventListener("click", () => {
+                if(localStorage.getItem("asayel_user_account")) {
+                    const accData = JSON.parse(localStorage.getItem("asayel_user_account"));
+                    alert("عذراً، لا يمكنك إنشاء حسابين! لديك حساب بالفعل.");
+                    document.getElementById("display-acc-number").textContent = accData.accountNumber;
+                    showPage('login-view');
+                } else {
+                    showPage('reg-view');
+                }
+            });
+
+            submitReg.addEventListener("click", () => {
+                const name = document.getElementById("reg-name").value;
+                const email = document.getElementById("reg-email").value;
+                const state = document.getElementById("reg-state").value;
+                const pass = document.getElementById("reg-pass").value;
+
+                if(!name || !email || !state || !pass) {
+                    alert("يرجى تعبئة جميع الحقول بشكل صحيح.");
+                    return;
+                }
+
+                submitReg.innerHTML = '<span class="loading-dots">•••</span>';
+                submitReg.disabled = true;
+
+                setTimeout(() => {
+                    const accountNumber = Math.floor(100000 + Math.random() * 900000);
+                    const currentDate = new Date().toLocaleString('ar-EG');
+
+                    const accountData = {
+                        name: name,
+                        email: email,
+                        state: state,
+                        password: pass,
+                        accountNumber: accountNumber,
+                        balance: "0", // الرصيد أصبح 0
+                        transactions: [
+                            { desc: "إنشاء الحساب بنجاح", amount: "0", date: currentDate }
+                        ]
+                    };
+                    
+                    localStorage.setItem("asayel_user_account", JSON.stringify(accountData));
+
+                    submitReg.textContent = "إنشاء الحساب";
+                    submitReg.disabled = false;
+
+                    document.getElementById("new-account-number").textContent = accountNumber;
+                    document.getElementById("success-modal").style.display = "flex";
+
+                }, 2000); 
+            });
+
+            goLoginLink.addEventListener("click", () => {
+                if(localStorage.getItem("asayel_user_account")) {
+                    const accData = JSON.parse(localStorage.getItem("asayel_user_account"));
+                    document.getElementById("display-acc-number").textContent = accData.accountNumber;
+                    showPage('login-view');
+                } else {
+                    alert("ليس لديك حساب مسجل بعد، يرجى الضغط على 'ابدأ الآن' لإنشاء حساب.");
+                }
+            });
+
+            submitLogin.addEventListener("click", () => {
+                const enteredPass = document.getElementById("login-pass").value;
+                const accData = JSON.parse(localStorage.getItem("asayel_user_account"));
+
+                if(!enteredPass) {
+                    alert("يرجى إدخال كلمة المرور.");
+                    return;
+                }
+
+                submitLogin.innerHTML = '<span class="loading-dots">•••</span>';
+                submitLogin.disabled = true;
+
+                setTimeout(() => {
+                    submitLogin.textContent = "دخول";
+                    submitLogin.disabled = false;
+
+                    if(enteredPass === accData.password) {
+                        document.getElementById("transactions-list").style.display = "none";
+                        loadDashboard(accData);
+                        showPage('dashboard-view');
+                    } else {
+                        alert("كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.");
+                    }
+                }, 1500); 
+            });
+        });
+    </script>
+
+</body>
+</html>
